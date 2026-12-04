@@ -110,7 +110,7 @@ class ResultTranslationInline(InlineFormAdmin):
 class ResultView(SecureModelView):
     column_list = {'name'}
     column_formatters = {
-        'name': lambda v, c, m, n: next((t.title for t in m.translations if t.language == 'ka'),'')
+        'name': lambda v, c, m, n: ', '.join( t.nav_title for t in m.translations)
     }
     form_excluded_columns = ['timelines']
 

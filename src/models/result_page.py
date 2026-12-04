@@ -12,7 +12,7 @@ class Result(BaseModel):
         back_populates='result',
     )
 
-    timelines = db.relationship('Timeline', back_populates='result')
+    timelines = db.relationship('Timeline', back_populates='result', cascade="all, delete-orphan")
 
     def __repr__ (self):
         return f'{[tr.title for tr in self.translations]}'
