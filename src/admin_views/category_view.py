@@ -26,3 +26,9 @@ class CategoryView(SecureModelView):
             t.category_name for t in m.translations
         )
     }
+
+    def __repr__(self):
+        if self.translations:
+            return self.translations[0].category_name
+
+        return "Translations not providied"
