@@ -20,6 +20,7 @@ class CategoryView(SecureModelView):
     inline_models = [CategoryTranslationInline(CategoryTranslation),]
 
     column_list = ('id', 'translations')
+    form_columns = ('translations', )
 
     column_formatters = {
         'translations': lambda v, c, m, p: ', '.join(
